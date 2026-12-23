@@ -1,10 +1,8 @@
 <div align="center">
 
 <h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/dmap-dark.png">
-    <img src="assets/dmap-light.png" alt="DMap" width="230">
-  </picture>
+  <img src="assets/dmap-light.png#gh-light-mode-only" alt="DMap" width="230">
+  <img src="assets/dmap-dark.png#gh-dark-mode-only" alt="DMap" width="230">
   <br>
   Efficient Dense Matching and Bundle Adjustment<br>for Accurate 3D Reconstruction
 </h1>
@@ -30,9 +28,10 @@
 
 *Fast dense matching and GPU bundle adjustment as tools for any 3D foundation model.*
 
-<img src="assets/before_after.jpg" alt="Point clouds of an apartment. With Pi4 alone the walls are blurred and most cameras are far off. With DMap the walls are sharp and the cameras are close to the reference." width="95%">
-<br>
-<em>The same photos and the same 3D foundation model, without and with DMap.<br>Cameras are coloured by their error, from red (far off) to blue (close). Scene: <a href="https://github.com/facebookresearch/EyefulTower">Eyeful Tower</a>.</em>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/before_after.jpg">
+  <img src="https://github.com/cvg/dmap/releases/download/v0.1.0/dmap_before_after.webp" alt="Point clouds of an apartment, a room and a college, turning slowly. Each starts with Pi4, VGGT-Omega or LoopMap alone, where surfaces are blurred and many cameras are far off. DMap then sharpens the surfaces and moves the cameras close to the reference." width="95%">
+</picture>
 
 </div>
 
@@ -41,6 +40,12 @@
 **DMap** turns a folder of photos or a video into camera poses, camera intrinsics and dense depth maps.
 A feed-forward 3D model (LoopMap, Pi4 or VGGT-Omega) gives a first reconstruction in one pass, and a dense matcher that reads the same model's features matches every pixel into a few other views.
 Dense bundle adjustment then refines poses, intrinsics and depths on all of these matches together, on the GPU.
+
+<p align="center">
+  <img src="assets/pipeline.jpg" alt="The pipeline. A: a frozen backbone gives cameras and depth. B: a looped adapter and light heads decode dense matches for each pair of the view graph. C: dense bundle adjustment refines cameras and depth." width="95%">
+  <br>
+  <em>The pipeline of the paper. <a href="docs/how-it-works.md">How it works</a> follows a scene through the code, step by step.</em>
+</p>
 
 ## Quick start
 
@@ -195,4 +200,4 @@ See [CITATION.cff](CITATION.cff) for the paper and software citations.
 
 ## Licence
 
-Our code is under [Apache-2.0](LICENSE). The feed-forward models, their weights and our matcher weights have their own licences ([THIRD_PARTY.md](THIRD_PARTY.md)).
+Our code is under [Apache-2.0](LICENSE). The feed-forward models, their weights and our matcher weights have their own licences, and so do the datasets shown in the pictures ([THIRD_PARTY.md](THIRD_PARTY.md)).

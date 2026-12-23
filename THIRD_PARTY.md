@@ -88,9 +88,15 @@ file and checks its sha256 (a gated Hugging Face file with the user's own token)
 
 ## Pictures
 
-The README's picture `assets/before_after.jpg` shows our reconstructions of the apartment scene of
-[Eyeful Tower](https://github.com/facebookresearch/EyefulTower), Copyright (c) Meta Platforms, Inc. and affiliates,
-under the MIT License.
+The README's pictures show our results on these datasets. They are not under Apache-2.0:
+the animation (`dmap_before_after.webp` of release v0.1.0), `before_after.jpg` and `pipeline.jpg` as a whole are under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+| picture | scene | dataset | licence of the dataset |
+|---|---|---|---|
+| the animation and `assets/before_after.jpg` | apartment | [Eyeful Tower](https://github.com/facebookresearch/EyefulTower), Copyright (c) Meta Platforms, Inc. and affiliates | MIT |
+| the animation and `assets/before_after.jpg` | freiburg1_room | [TUM RGB-D](https://cvg.cit.tum.de/data/datasets/rgbd-dataset), Sturm et al. | CC BY 4.0 |
+| the animation and `assets/before_after.jpg` | Keble College | [Oxford Spires](https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/), Tao et al. | CC BY-NC-SA 4.0 |
+| `assets/pipeline.jpg` | facade | [ETH3D](https://www.eth3d.net), Schöps et al. | CC BY-NC-SA 4.0 |
 
 ## Libraries installed as dependencies
 
