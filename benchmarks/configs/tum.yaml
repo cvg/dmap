@@ -1,0 +1,59 @@
+version: 1
+method: dmap-facto
+model: vggt-omega
+input:
+  sequential: true
+camera:
+  model: SIMPLE_RADIAL
+  principal_point: free
+  fx_fy: tied
+  refine_intrinsics: false
+pairs:
+  rule: anchor
+  anchors: 30
+  anchor_cap: 40
+  nearest_anchors: 8
+  window: 2
+matching:
+  cycle_filter_px: null
+  refine_scale: 0.5
+  ba_stride: 2
+  refine_strides:
+  - 4
+  - 2
+  scale_anchor_px: 640
+  refine_batch: 32
+  hr_refine: false
+ba:
+  loss: cauchy
+  cauchy:
+    scale_px: 2.0
+    iterations: 20
+  gauge: first_pose
+  landmark_damping: 0.0001
+compute:
+  attention: exact
+  memory: default
+  feature_cache_gib: 24.0
+data:
+  name: tum
+  preparation: tum
+  images: images
+  calibration: colmap_gtK
+  intrinsics: predicted
+  write_dist_fit: true
+scenes:
+  scene_list: null
+  prefetch: true
+scoring: ate
+video_chunks:
+  frames: 100
+  core: 30
+  overlap: 5
+  frame_attention_blocks: 9
+readout_search:
+  taus:
+  - 0.0
+  - 0.025
+  step: 0.01
+  max_tau: 0.065

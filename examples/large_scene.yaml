@@ -1,0 +1,6 @@
+compute:
+  attention: sampled_fast
+  memory: auto
+matching:
+  refine_scale: 0.75
+  cycle_filter_px: 1.5

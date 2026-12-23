@@ -1,0 +1,54 @@
+version: 1
+method: dmap-facto
+model: vggt-omega
+input:
+  sequential: false
+camera:
+  model: PINHOLE
+  principal_point: held
+  fx_fy: tied
+  refine_intrinsics: false
+pairs:
+  rule: leverage
+  symmetric: false
+  weight: plane_mean
+  seed: 0
+  min_matches: 0
+  min_certainty: 0.1
+  min_edges_per_view: 0
+matching:
+  pairs_per_view: 8
+  cycle_filter_px: null
+  refine_scale: 1.0
+  ba_stride: 4
+  refine_strides:
+  - 4
+  - 2
+  - 1
+  scale_anchor_px: 512
+  refine_batch: 1
+  hr_refine: false
+ba:
+  loss: cauchy
+  cauchy:
+    scale_px: 2.0
+    iterations: 20
+  gauge: first_pose_and_scale
+  landmark_damping: 0.0
+compute:
+  attention: exact
+  memory: default
+  feature_cache_gib: 24.0
+data:
+  name: eth3d
+  preparation: eth3d
+  images: images/dslr_images_uniform
+  calibration: dslr_calibration_uniform
+  intrinsics: predicted
+  write_dist_fit: false
+scenes:
+  scene_list: null
+  prefetch: true
+scoring: ordered
+video_chunks: null
+readout_search: null

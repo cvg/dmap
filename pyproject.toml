@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dmap"
+version = "0.1.0"
+description = "Dense matching, reconstruction and evaluation"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+authors = [
+    {name = "Xudong Jiang"},
+    {name = "Philipp Lindenberger"},
+    {name = "Paul-Edouard Sarlin"},
+    {name = "Silvano Galliani"},
+    {name = "Christoph Vogel"},
+    {name = "Sunghwan Hong"},
+    {name = "Marc Pollefeys"},
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pydsolve==0.1.0", "numpy>=2", "torch>=2.13", "triton>=3.7",
+]
+
+[project.optional-dependencies]
+match = ["huggingface_hub"]
+pipeline = [
+    "opencv-python-headless", "pycolmap", "scipy", "pillow", "plyfile", "h5py", "pyyaml",
+    "pydsolve[cudss]==0.1.0; sys_platform == 'linux'",
+]
+# Pi4 runs FlexGEMM, whose kernels Triton 3.9 does not compile (a pointer cast)
+pi4 = ["safetensors", "triton<3.9"]
+loopmap = ["safetensors"]
+eth3d = ["py7zr"]
+
+[project.scripts]
+dmap = "dmap.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
