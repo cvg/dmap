@@ -98,6 +98,9 @@ the animation (`dmap_before_after.webp` of release v0.1.0), `before_after.jpg` a
 | the animation and `assets/before_after.jpg` | Keble College | [Oxford Spires](https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/), Tao et al. | CC BY-NC-SA 4.0 |
 | `assets/pipeline.jpg` | facade | [ETH3D](https://www.eth3d.net), Schöps et al. | CC BY-NC-SA 4.0 |
 
+The animation and `before_after.jpg` are rendered with the interactive viewer of our [project page](https://dmap.observer/).
+The design of the interactive viewer was inspired by the [ZIPP project page](https://xth430.github.io/zipp/).
+
 ## Libraries installed as dependencies
 
 | library | installed by | licence |
