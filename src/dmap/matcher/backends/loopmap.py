@@ -24,10 +24,10 @@ cutoff of 0, which decodes the last pass), taps the stream entering frame block 
 the last pass (a pre-hook: the tap the matcher was trained on, at K = 4) and turns the
 pose encoding into cameras with upstream's `encoding_to_camera`.
 
-- Input: `TOKEN_BUDGET` = 676 patch tokens a view (the matcher's training budget, by
-  VGGT-Omega's balanced rule): 336 x 512 for a 3:2 photo, which is also LoopMap's own
-  512-long-side size. The refiner canvas is VGGT-Omega's (`canvas_trunk`): 416 x 624 for
-  a 3:2 photo.
+- Input: `LONG_SIDE` = 512 px on the long side, preserving aspect ratio up to patch
+  rounding (half-up to a multiple of 16, matching LoopMap's own `inference_size_hw`):
+  336 x 512 for 3:2, 384 x 512 for 4:3, 288 x 512 for 16:9. The refiner canvas stays
+  VGGT-Omega's (`canvas_trunk`): 416 x 624 for a 3:2 photo.
 - Depth confidence: LoopMap predicts none (upstream drops the untrained confidence head
   of its checkpoint), so `depth_conf` is 1 everywhere: the depth prior weighs every cell
   alike.
@@ -44,6 +44,7 @@ pose encoding into cameras with upstream's `encoding_to_camera`.
 from __future__ import annotations
 
 import functools
+import math
 from pathlib import Path
 
 import torch
@@ -56,7 +57,6 @@ from . import vggt_omega
 from .vggt_omega import (
     LEAN_VIEWS,
     LeanInputs,
-    balanced_hw,
     block_layout,
     check_sources,
     lean_blocks,
@@ -166,7 +166,7 @@ SOURCES = {
 PASSES = 4
 # the matcher reads the stream entering block 17 (= the output of block 16)
 TAP_BLOCK = 16
-TOKEN_BUDGET = 676  # patch tokens per view of the balanced input
+LONG_SIDE = 512  # px on the long side (LoopMap's native inference_size_hw rule)
 
 
 @functools.cache
@@ -292,9 +292,15 @@ class LoopMap(LeanInputs, torch.nn.Module):
 
     @classmethod
     def input_hw(cls, h0: int, w0: int) -> tuple[int, int]:
-        """The aspect-preserving input with ~TOKEN_BUDGET patch tokens (VGGT-Omega's
-        `balanced` rule, the matcher's training budget)."""
-        return balanced_hw(h0, w0, TOKEN_BUDGET, cls.patch)
+        """LONG_SIDE px on the long side, preserving aspect ratio with round-half-up
+        to a multiple of `cls.patch` (LoopMap's `inference_size_hw` rule)."""
+        if h0 <= 0 or w0 <= 0:
+            raise ValueError(f"LoopMap.input_hw: non-positive size {(h0, w0)}")
+        s = LONG_SIDE / max(h0, w0)
+        return (
+            max(1, math.floor(h0 * s / cls.patch + 0.5)) * cls.patch,
+            max(1, math.floor(w0 * s / cls.patch + 0.5)) * cls.patch,
+        )
 
     @staticmethod
     def layout() -> AdaptorLayout:
