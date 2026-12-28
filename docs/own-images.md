@@ -22,7 +22,7 @@ The default `camera.turn=auto` turns portrait photos among landscape ones to the
 
 **Video.** When the source is one file, it is read as a video (one photo alone is refused). It is read with OpenCV and sampled at `--fps` frames a second (4 by default).
 The command prints the number of frames and the disk space they need, and writes them as PNG files into `result/images/`.
-Use `--sequential` for a folder of frames in filename order. Videos and sequential frames default to `--cameras single` unless you supply a camera table or choose a sharing mode. Pass `--cameras auto` to allow zoom splits. All inputs use the same matching and adjustment settings, including two views.
+Use `--sequential` for a folder of frames in filename order. Videos and sequential frames default to `--cameras single` unless you supply a camera table, pass a COLMAP model folder to `--intrinsics` or choose a sharing mode. Pass `--cameras auto` to allow zoom splits. All inputs use the same matching and adjustment settings, including two views.
 
 Keep frames at their recorded size because downscaling makes the pixel tolerance in bundle adjustment looser in the original video.
 

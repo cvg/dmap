@@ -4,7 +4,8 @@
 """Reconstruction settings. Load files in order, then flags and dotted overrides.
 
 Matching uses the same canvas and pair selection for all inputs. Video and
-sequential photos default to a single camera unless sharing or a table is given.
+sequential photos default to a single camera unless a sharing mode, a camera
+table or a COLMAP model supplies the grouping.
 Even two views use the same overlap graph.
 """
 
@@ -404,8 +405,13 @@ def load(*sources, flags=None, overrides=(), video=False) -> Config:
             )
         written.update(touched)
 
-    infer_sharing = "camera.sharing" not in written and not cfg.camera.table
-    if infer_sharing and (video or cfg.input.sequential):
+    # A COLMAP model assigns each image a camera. A lone cameras.txt does not.
+    if (
+        (video or cfg.input.sequential)
+        and "camera.sharing" not in written
+        and not cfg.camera.table
+        and not (cfg.camera.intrinsics and Path(cfg.camera.intrinsics).is_dir())
+    ):
         cfg = replace(cfg, camera=replace(cfg.camera, sharing="single"))
     _validate(cfg, recipe)
     return cfg
